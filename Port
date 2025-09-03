@@ -1,0 +1,241 @@
+import { useMemo } from "react"; import { motion } from "framer-motion"; import { Mail, Phone, MapPin, ExternalLink, Download, Linkedin, Globe } from "lucide-react";
+
+// ---- How to use ---- // 1) Replace the placeholders in siteData (resumeUrl, linkedinUrl, portfolioLinks if any). // 2) Drop this component into a React/Next.js/Vite project and render <Portfolio /> as your home page. // 3) Deploy free on Vercel/Netlify/GitHub Pages.
+
+const siteData = { name: "Oluwasoji Oyewumi", title: "Content Writer & Digital Storyteller", location: "Saburi Estate, FCT Abuja, Nigeria", phone: "+234 906 310 6533", email: "oluwasojioyewumi@gmail.com", tagline: "I craft SEO-optimized content that grows audiences, boosts rankings, and tells stories people remember.", resumeUrl: "#", // TODO: upload your PDF and paste the URL here linkedinUrl: "#", // TODO: paste your LinkedIn profile URL here websiteUrl: "#", // optional – portfolio link or personal domain // Optional: add a photo url here photoUrl: "", highlights: [ "4+ years creating engaging, SEO-driven content across blogs, websites & social.", "Grew organic traffic by up to 65% for clients via search-focused content.", "Led campaigns that added 20K+ followers in 3 months and hit 100K+ views.", ], skills: [ "Content Writing", "Copywriting", "SEO & Keyword Research", "Blog & Article Writing", "Website/Landing Page Copy", "Editorial Strategy", "Content Planning", "Social Media Writing", "Audience Engagement", "Storytelling", "Proofreading & Editing", "Research & Trend Analysis", ], tools: { content: ["WordPress", "Medium", "Grammarly", "Trello"], seo: ["Google Analytics", "SEMrush", "Ahrefs"], design: ["Canva", "Adobe Photoshop", "Illustrator"], other: ["CMS Management", "Basic HTML/CSS"], }, languages: ["English (Fluent)", "French (Conversational)"], experience: [ { role: "Freelance Content Writer & Digital Storyteller", company: "Multiple Clients", location: "Abuja, Nigeria", period: "Jun 2024 – Present", bullets: [ "Wrote high-quality blog, website, and social content for 9+ clients; increased organic traffic by up to 65%.", "Developed SEO-driven content strategies that improved search rankings and boosted engagement by ~70%.", "Produced storytelling campaigns that generated 20K+ new followers in 3 months.", "Managed editorial calendars and delivered content aligned with brand voice and objectives.", ], }, { role: "Content Writer & Social Media Manager", company: "Sunny Success Multibiz", location: "Lagos, Nigeria", period: "Apr 2022 – Dec 2023", bullets: [ "Created persuasive copy for campaigns, promotions, and blogs; contributed to an 80% increase in online following.", "Scripted and captioned video campaigns; a top campaign reached 100K+ views.", "Analyzed audience behavior to tailor content strategies, achieving ~100% engagement growth.", "Collaborated with marketing teams to ensure consistency across written and visual communications.", ], }, { role: "Content Creator Intern", company: "Candy’s Hub", location: "Texas, USA", period: "Feb 2024 – Jun 2024", bullets: [ "Assisted in producing blog posts, website updates, and short-form social copy.", "Researched trends and industry topics to craft timely, relevant content.", "Supported editorial planning and scheduling, contributing to a 200% increase in online interactions.", ], }, ], education: { degree: "Bachelor’s in Communications/Marketing/Media Studies (In Progress)", school: "Kwara State University, Nigeria", coursework: ["Digital Marketing", "Media Production", "Brand Management"], }, certifications: [ "Meta Certified Digital Marketing Associate (2024)", "Google Analytics Certification (2023)", "Hootsuite Social Media Marketing Certification (2025)", ], achievements: [ "Authored a viral YouTube campaign script: 35K+ views and 1.2K likes.", "Recognized as Top Content Creator (2024) by a local marketing association.", ], };
+
+const Section = ({ id, title, children }) => (
+
+  <section id={id} className="py-16 scroll-mt-24">
+    <div className="max-w-6xl mx-auto px-4">
+      <h2 className="text-3xl md:text-4xl font-bold mb-6">{title}</h2>
+      <div className="text-slate-700 leading-relaxed">{children}</div>
+    </div>
+  </section>
+);const StatCard = ({ stat, label }) => (
+
+  <div className="p-6 rounded-2xl bg-white shadow-sm">
+    <div className="text-3xl font-bold">{stat}</div>
+    <div className="text-slate-600 mt-1">{label}</div>
+  </div>
+);export default function Portfolio() { const { name, title, tagline, highlights } = siteData;
+
+const nav = useMemo( () => [ { href: "#about", label: "About" }, { href: "#skills", label: "Skills" }, { href: "#experience", label: "Experience" }, { href: "#education", label: "Education" }, { href: "#certs", label: "Certifications" }, { href: "#contact", label: "Contact" }, ], [] );
+
+return ( <div className="min-h-screen bg-slate-50 text-slate-900"> {/* Header */} <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/60 bg-white/80 border-b"> <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between"> <a href="#home" className="font-semibold">{name}</a> <nav className="hidden md:flex gap-6"> {nav.map((n) => ( <a key={n.href} href={n.href} className="text-sm hover:text-slate-900 text-slate-600"> {n.label} </a> ))} </nav> <div className="flex items-center gap-3"> {siteData.linkedinUrl !== "#" && ( <a href={siteData.linkedinUrl} target="_blank" rel="noreferrer" className="p-2 rounded-xl hover:bg-slate-100" aria-label="LinkedIn"> <Linkedin className="w-5 h-5" /> </a> )} {siteData.websiteUrl !== "#" && ( <a href={siteData.websiteUrl} target="_blank" rel="noreferrer" className="p-2 rounded-xl hover:bg-slate-100" aria-label="Website"> <Globe className="w-5 h-5" /> </a> )} <a href={mailto:${siteData.email}} className="hidden md:inline-flex text-sm px-3 py-2 rounded-xl bg-slate-900 text-white"> Contact </a> </div> </div> </header>
+
+{/* Hero */}
+  <section id="home" className="pt-14 pb-10">
+    <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <motion.h1
+          className="text-4xl md:text-5xl font-extrabold tracking-tight"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          {name}
+        </motion.h1>
+        <p className="mt-2 text-xl text-slate-700">{title}</p>
+        <p className="mt-4 text-slate-700 max-w-xl">{tagline}</p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={siteData.resumeUrl}
+            target={siteData.resumeUrl === "#" ? undefined : "_blank"}
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white"
+          >
+            <Download className="w-4 h-4" /> Download Résumé
+          </a>
+          <a
+            href={`mailto:${siteData.email}`}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border hover:bg-slate-50"
+          >
+            <Mail className="w-4 h-4" /> Email Me
+          </a>
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-4 max-w-lg">
+          <StatCard stat="65%" label="Max organic traffic lift" />
+          <StatCard stat="20K+" label="Followers in 3 months" />
+          <StatCard stat="100K+" label="Views on a campaign" />
+        </div>
+      </div>
+
+      <div className="md:justify-self-end">
+        <div className="w-56 h-56 rounded-2xl bg-gradient-to-br from-slate-200 to-slate-100 shadow-inner flex items-center justify-center">
+          {siteData.photoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={siteData.photoUrl} alt={name} className="w-full h-full object-cover rounded-2xl" />
+          ) : (
+            <div className="text-slate-500 text-sm p-4 text-center">
+              Add your photo by setting <code>photoUrl</code> in <code>siteData</code>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6 space-y-2 text-sm text-slate-700">
+          <p className="flex items-center gap-2"><MapPin className="w-4 h-4" /> {siteData.location}</p>
+          <p className="flex items-center gap-2"><Phone className="w-4 h-4" /> {siteData.phone}</p>
+          <p className="flex items-center gap-2"><Mail className="w-4 h-4" /> {siteData.email}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* About */}
+  <Section id="about" title="About">
+    <div className="space-y-4">
+      <p>
+        I’m a creative, results-driven content writer with 4+ years of experience producing SEO-optimized content
+        for blogs, websites, and social channels. I blend research, storytelling, and audience insights to craft
+        content that strengthens brand presence and drives measurable growth.
+      </p>
+      <ul className="list-disc pl-6 grid md:grid-cols-3 gap-y-2 gap-x-8">
+        {highlights.map((h, i) => (
+          <li key={i}>{h}</li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  {/* Skills */}
+  <Section id="skills" title="Skills">
+    <div className="flex flex-wrap gap-2">
+      {siteData.skills.map((s) => (
+        <span key={s} className="px-3 py-1.5 rounded-full bg-white border text-sm shadow-sm">
+          {s}
+        </span>
+      ))}
+    </div>
+
+    <div className="mt-8 grid md:grid-cols-4 gap-6">
+      <div>
+        <h3 className="font-semibold mb-3">Content Tools</h3>
+        <ul className="space-y-1 text-slate-700 text-sm">
+          {siteData.tools.content.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="font-semibold mb-3">SEO Tools</h3>
+        <ul className="space-y-1 text-slate-700 text-sm">
+          {siteData.tools.seo.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="font-semibold mb-3">Design Tools</h3>
+        <ul className="space-y-1 text-slate-700 text-sm">
+          {siteData.tools.design.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="font-semibold mb-3">Other</h3>
+        <ul className="space-y-1 text-slate-700 text-sm">
+          {siteData.tools.other.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div className="mt-6 text-sm text-slate-600">Languages: {siteData.languages.join(" • ")}</div>
+  </Section>
+
+  {/* Experience */}
+  <Section id="experience" title="Experience">
+    <div className="space-y-8">
+      {siteData.experience.map((job, idx) => (
+        <div key={idx} className="p-6 rounded-2xl bg-white border shadow-sm">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 className="text-xl font-semibold">{job.role}</h3>
+            <div className="text-sm text-slate-600">{job.period}</div>
+          </div>
+          <div className="text-slate-700 mt-1">{job.company} • {job.location}</div>
+          <ul className="mt-4 space-y-2 list-disc pl-6">
+            {job.bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  {/* Education & Certifications */}
+  <Section id="education" title="Education">
+    <div className="p-6 rounded-2xl bg-white border shadow-sm">
+      <div className="font-semibold">{siteData.education.degree}</div>
+      <div className="text-slate-700">{siteData.education.school}</div>
+      <div className="mt-2 text-sm text-slate-600">
+        Relevant coursework: {siteData.education.coursework.join(", ")}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="certs" title="Certifications">
+    <div className="grid md:grid-cols-2 gap-4">
+      {siteData.certifications.map((c) => (
+        <div key={c} className="p-5 rounded-2xl bg-white border shadow-sm flex items-center justify-between">
+          <span>{c}</span>
+          <ExternalLink className="w-4 h-4 text-slate-400" />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  {/* Achievements */}
+  <Section id="achievements" title="Achievements">
+    <ul className="space-y-2 list-disc pl-6">
+      {siteData.achievements.map((a) => (
+        <li key={a}>{a}</li>
+      ))}
+    </ul>
+  </Section>
+
+  {/* Contact */}
+  <Section id="contact" title="Contact">
+    <div className="grid md:grid-cols-3 gap-6">
+      <a href={`mailto:${siteData.email}`} className="flex items-center gap-3 p-5 rounded-2xl bg-white border shadow-sm">
+        <Mail className="w-5 h-5" /> {siteData.email}
+      </a>
+      <a href={`tel:${siteData.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 p-5 rounded-2xl bg-white border shadow-sm">
+        <Phone className="w-5 h-5" /> {siteData.phone}
+      </a>
+      <div className="flex items-center gap-3 p-5 rounded-2xl bg-white border shadow-sm">
+        <MapPin className="w-5 h-5" /> {siteData.location}
+      </div>
+    </div>
+    <p className="mt-6 text-sm text-slate-600">I’m open to full-time roles, freelance engagements, and collaborations.</p>
+  </Section>
+
+  {/* Footer */}
+  <footer className="py-10 border-t">
+    <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div>© {new Date().getFullYear()} {siteData.name}. All rights reserved.</div>
+      <div className="flex items-center gap-4">
+        {siteData.linkedinUrl !== "#" && (
+          <a href={siteData.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2">
+            <Linkedin className="w-4 h-4" /> LinkedIn
+          </a>
+        )}
+        {siteData.websiteUrl !== "#" && (
+          <a href={siteData.websiteUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2">
+            <Globe className="w-4 h-4" /> Website
+          </a>
+        )}
+      </div>
+    </div>
+  </footer>
+</div>
+
+); }
+
+// ---- Tailwind tip ---- // If you're previewing in a minimal setup, include Tailwind via CDN in index.html for quick testing: // <script src="https://cdn.tailwindcss.com"></script>
+
